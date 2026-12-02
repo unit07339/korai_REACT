@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 
 
 createRoot(document.getElementById('root')).render(App())
+// render() 언에는 jsx가 들어가야함
 
 function App() {
     const a = <div></div>;

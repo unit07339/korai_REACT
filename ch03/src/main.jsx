@@ -4,10 +4,11 @@ import { createRoot } from 'react-dom/client'
 // 컴포넌트
 function App() {
     const ages = [33, 34, 35];
+    const n3 = 30;  // 아래의 n3={30} 을 표현식이라고 부름
 
 
     return <div>
-        <Header n="10" n2="20" />
+        <Header n="10" n2="20" n3={30} /> {/* 앞으로 {}중괄호 무조건 사용 */}
         <Main nums={[10, 20, 30, 40]} names={["김준일", "김준이"]} ages={ages}></Main>
         <Footer phone={"010-1234-5678"} url={"http://test.com"} />
         <ParentBox ChildBox={<ChildBox />}></ParentBox>
@@ -18,6 +19,7 @@ function App() {
 }
 // JSX 표현식 안에 값을 사용하려면 {} 중괄호를 사용해야함
 
+// JSX를 리턴하면 컴포넌트
 // 컴포넌트 props의 특징 (무조건 객체로 전달됨)
 function Header(props) { // 하나의 객체로 묶여서 들어옴. 매개변수 하나씩 들어오는 게 아님
     console.log(props.n);
@@ -60,6 +62,8 @@ function Footer({ phone, url }) {
     const [size, color] = [30, 'red', 'vip'];
     console.log(size, color);
 
+    const { n1, n2 } = props; // 매개변수에도 구조분해를 사용할 수 있음, 아래쪽 예시
+
 
     return <footer></footer>
 }
@@ -92,3 +96,21 @@ function ChildBox() {
 }
 
 createRoot(document.getElementById('root')).render(<App />)
+
+
+// 매개변수에도 구조분해를 사용할 수 있음
+// 매개변수가 3개임
+// 첫 번째 매개변수 구조분해해서 받아옴(name, age)
+// 두 번째 매개변수는 배열, 세 번째는 문자열
+// 받을 때부터 구조 분해해서 받는 것임
+fx1({ name: "김준일", age: 33 }, [10, 20, 30], "부산진구");
+
+function fx1({ name, age }, [n1, n2, n3], address) {
+    console.log(name);
+    console.log(age);
+    console.log(n1);
+    console.log(n2);
+    console.log(n3);
+    console.log(address);
+}
+
