@@ -17,13 +17,13 @@ function InputSample() {
 
     return (
         <div>
-            <input onChange={onChange} value={text} /> 
-            <input onChange={onChange2} value={text2} /> 
+            <input onChange={onChange} value={text} />
+            <input onChange={onChange2} value={text2} />
 
             {/* value={text} : input 값 리셋을 위해서 */}
             {/* <button onClick={onReset}>초기화</button> */}
 
-            <button onClick={() => {setText(""); setText2(""); }}>초기화</button>
+            <button onClick={() => { setText(""); setText2(""); }}>초기화</button>
             <div>
                 <b>값: {text}</b>
                 <b>값2: {text2}</b>
@@ -33,3 +33,4 @@ function InputSample() {
 }
 
 export default InputSample;
+

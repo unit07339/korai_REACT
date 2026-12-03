@@ -2,10 +2,73 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client'
 import InputSample from './InputSample';
 import MultiInputSample from './MultiInputSample';
+import MultiInputSample2 from './MultiInputSample2';
+import MultiInputSample3 from './MultiInputSample3';
+import MultiInputSample4 from './MultiInputSample4';
 
 
 
-createRoot(document.getElementById('root')).render(<MultiInputSample />)
+createRoot(document.getElementById('root')).render(<MultiInputSample4 />)
+
+
+function App4() {
+
+    let nums = [10, 20, 30, 40];
+
+    nums = nums.map(n => {
+        if (n === 20) {
+            return 50;
+        }
+        return n;
+    })
+// map은 새로운 배열 (주소가 바뀜)
+// map은 반복돌면서 함수 호출하는 행위
+// => 함수정의 , n 은 매개변수
+// map은 전체치환, 위는 조건부치환
+
+    return <></>
+}
+
+
+
+
+
+
+
+function App3() {
+
+    const e = {
+        target: {
+            name: "username",
+            value: "test1111",
+        }
+    }
+
+    let user = {
+        username: "test",
+        password: "1234",
+        name: "테스트",
+    }
+
+    user = {
+        // username: "test",
+        // password: "1234",
+        // name: "테스트",
+        ...user,
+        username: "test1234", // 키 값 중복 x, 뒤에꺼가 덮어씀
+    }
+
+    user = {
+        ...user,
+        [e.target.name]: e.target.value, // 키 값으로 쓰고 싶어서 문자열에 []
+    }
+
+    return <></>
+}
+
+
+
+
 
 
 function App2() {
@@ -29,7 +92,7 @@ function App2() {
         {username}, {password}
         <button onClick={handleResetOnClick}>reset</button>
         <button onClick={fx}>+1</button>
-        <button onClick={ () => handleNumOnClick(-1) }>-1</button>
+        <button onClick={() => handleNumOnClick(-1)}>-1</button>
 
     </>
 }
