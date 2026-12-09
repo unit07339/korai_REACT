@@ -119,3 +119,23 @@ function Practice01() {
 }
 
 export default Practice01;
+
+
+
+
+const handleModifyConfirmOnClick = () => {
+    setTodoObj((prev) => ({
+        ...prev,
+        todos: prev.todos.map(todo => {
+            if (todo.id === modificationId) {
+                return {
+                    ...todo,
+                    content: modifyForm,
+                }
+            }
+            return todo;
+        }),
+    }));
+
+    setModificationId(0);
+}

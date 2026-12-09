@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./todoheader.css";
 
 // TodoHeader({todoObj, setTodoObj }) {
-function TodoHeader({ setTodoObj }) {
+function TodoHeader({ setTodoObj, disabled }) {
 
     const [todoForm, setTodoForm] = useState("");
 
@@ -38,6 +38,10 @@ function TodoHeader({ setTodoObj }) {
         //     }],
         // });
 
+
+        // if (modificationId !== 0) return;
+
+
         // 기존 상태를 매개변수로. setter 에서는 매개변수로 가능
         setTodoObj((prev) => ({
             lastId: prev.lastId + 1,
@@ -47,12 +51,20 @@ function TodoHeader({ setTodoObj }) {
                 isComplete: false,
             }],
         }));
+        setTodoForm("");
+    }
+
+    const handleTodoFormOnEnterKeyDown = (e) => {
+        console.log(e);
+        if (e.key === "Enter") {
+            handleSubmitOnClick();
+        }
     }
 
 
     return <div className="todo-header">
-        <input type="text" placeholder="내용을 입력하세요.(최대 25자)" value={todoForm} onChange={handleTodoFormOnChange} />
-        <button onClick={handleSubmitOnClick}>추가</button>
+        <input disabled={disabled} type="text" placeholder="내용을 입력하세요.(최대 25자)" value={todoForm} onChange={handleTodoFormOnChange} onKeyDown={handleTodoFormOnEnterKeyDown} />
+        <button disabled={disabled} onClick={handleSubmitOnClick}>추가</button>
     </div>
 }
 
