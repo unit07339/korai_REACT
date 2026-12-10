@@ -51,7 +51,7 @@ function TodoHeader({ setTodoObj, disabled }) {
                 isComplete: false,
             }],
         }));
-        setTodoForm("");
+        setTodoForm(""); 
     }
 
     const handleTodoFormOnEnterKeyDown = (e) => {

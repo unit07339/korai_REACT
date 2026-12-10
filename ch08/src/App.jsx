@@ -16,7 +16,7 @@ function App() {
 
     console.log(todoObj);
 
-
+    
     return <Layout>
         <TodoHeader setTodoObj={setTodoObj} disabled={disabled} />
         <TodoList todoObj={todoObj} setTodoObj={setTodoObj} setDisabled={setDisabled} />
