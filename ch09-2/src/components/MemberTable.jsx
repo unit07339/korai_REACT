@@ -1,11 +1,21 @@
 import "./memberTable.css";
 
-function MemberTable() {
+
+const GRADE_CLASS = {
+    "일반": "normal",
+    "실버": "silver",
+    "골드": "gold",
+    "VIP": "vip"
+};
+
+function MemberTable({ memberObj, totalCount, members }) {
+
+    const smsCount = members.filter(m => m.sms).length;
 
     return <section className="member-table">
         <div className="table-info">
-            <span>조회<b>{ }</b>명 / 전체{ }명</span>
-            <span>문자 수신 동의<b>{ }</b>명</span>
+            <span>조회<b>{members.length}</b>명 / 전체 {totalCount}명</span>
+            <span>문자 수신 동의 <b>{smsCount}</b>명</span>
         </div>
         <div className="table-wrap">
             <table>
@@ -24,20 +34,24 @@ function MemberTable() {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td className="check">
-                            <input type="checkbox" disabled />
-                        </td>
-                        <td>아이디</td>
-                        <td>이름</td>
-                        <td>성별</td>
-                        <td>
-                            <span className="badge ??">등급</span>
-                        </td>
-                        <td>연락처</td>
-                        <td>가입일</td>
-                        <td>문자수신</td>
-                    </tr>
+                    {
+                        members.map(m => (
+                            <tr key={m.id}>
+                                <td className="check">
+                                    <input type="checkbox" disabled />
+                                </td>
+                                <td>{m.memberId}</td>
+                                <td>{m.name}</td>
+                                <td>{m.gender === "M" ? "남" : "여"}</td>
+                                <td>
+                                    <span className={"badge " + GRADE_CLASS[m.grade]}>{m.grade}</span>
+                                </td>
+                                <td>{m.phone}</td>
+                                <td>{m.joinDate}</td>
+                                <td>{m.sms ? "동의" : "거부"}</td>
+                            </tr>
+                        ))
+                    }
                 </tbody>
             </table>
         </div>

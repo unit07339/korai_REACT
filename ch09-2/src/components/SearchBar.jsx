@@ -1,15 +1,32 @@
 import "./searchBar.css";
 
-function SearchBar() {
+function SearchBar({ searchForm, setSearchForm, onSearch, onReset }) {
+
+    const handleSearchFormOnChange = (e) => {
+        const { name, value } = e.target;
+        setSearchForm(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
+    const handleNameOnKeyDown = (e) => {
+        if (e.key === "Enter") {
+            onSearch();
+        }
+    }
+
+    
+
 
     return <fieldset className="search-bar">
         <label>
             이름
-            <input type="text" name="name" />
+            <input type="text" name="name" value={searchForm.name} onChange={handleSearchFormOnChange} onKeyDown={handleNameOnKeyDown}/>
         </label>
         <label>
             등급
-            <select name="grade" id="">
+            <select name="grade" id="" value={searchForm.grade} onChange={handleSearchFormOnChange}>
                 <option value="">전체</option>
                 <option value="일반">일반</option>
                 <option value="실버">실버</option>
@@ -17,8 +34,8 @@ function SearchBar() {
                 <option value="VIP">VIP</option>
             </select>
         </label>
-        <button className="btn-search">조회</button>
-        <button className="btn-reset">초기화</button>
+        <button className="btn-search" onClick={onSearch} >조회</button>
+        <button className="btn-reset" onClick={onReset}>초기화</button>
     </fieldset>
 
 }
