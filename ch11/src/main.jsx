@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client'
+import Pt01 from './Pt01';
+import Pt02 from './Pt02';
+import Pt03 from './Pt03';
 
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<Pt03 />)
 
 
 function App() {
@@ -35,6 +38,10 @@ function App() {
         <Box3>
 
         </Box3>
+
+        <Box4>
+
+        </Box4>
 
     </>
 }
@@ -85,3 +92,45 @@ function Box3() {
         <h1>{n2}</h1>
     </>
 }
+
+function Box4() {
+    const [b4, setB4] = useState(0);
+    const handleOnClick = () => {
+        setB4(prev => prev + 1);
+    }
+
+
+    useEffect(() => {
+        console.log("Box4 마운트", b4);
+
+
+        return () => {
+            console.log("Box4 언마운트", b4);
+
+        }
+        // 해제하고 싶을 때는(언마운트) return을 걸어줌, return 값은 함수
+
+    }, [b4]);
+
+    return <>
+        <button onClick={handleOnClick}>B4버튼</button>
+    </>
+}
+
+
+let mount = () => { } // 초기화
+let unmount = () => { } // 초기화, 아무것도 존재하지 않음
+
+function uF(callBack) {
+    mount = callBack; // 콜백을 mount에 저장 /  콜백이 mount이고 이 리턴값이 언마운트니까
+    unmount = mount(); // 콜백을 실행하고, 그 return 값(cleanup 함수)을 unmount에 저장 / (unmount는 mount의 결과)여기 return 값이 들어감
+}
+
+uF(() => {
+    console.log("마운트");
+    return () => {
+        console.log("언마운트");
+
+    }
+
+}); // uF() 안의 내용이 콜백임, 
