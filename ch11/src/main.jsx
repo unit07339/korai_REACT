@@ -4,9 +4,11 @@ import { createRoot } from 'react-dom/client'
 import Pt01 from './Pt01';
 import Pt02 from './Pt02';
 import Pt03 from './Pt03';
+import Pt04 from './Pt04';
+import Pt05 from './Pt05';
 
 
-createRoot(document.getElementById('root')).render(<Pt03 />)
+createRoot(document.getElementById('root')).render(<Pt04 />)
 
 
 function App() {
@@ -109,6 +111,7 @@ function Box4() {
 
         }
         // 해제하고 싶을 때는(언마운트) return을 걸어줌, return 값은 함수
+        // useEffect 는 마운트 될때 실행하는 함수이다. 
 
     }, [b4]);
 
