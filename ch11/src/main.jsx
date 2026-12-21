@@ -6,6 +6,7 @@ import Pt02 from './Pt02';
 import Pt03 from './Pt03';
 import Pt04 from './Pt04';
 import Pt05 from './Pt05';
+import Pt06 from './Pt06';
 
 
 createRoot(document.getElementById('root')).render(<Pt04 />)

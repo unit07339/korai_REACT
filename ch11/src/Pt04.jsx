@@ -6,20 +6,21 @@ function Pt04() {
         axios.post( // axios의 return은 promise
             "http://localhost:8080/api/users",
             { // 이건 JSON
-                username: "test11",
+                username: "test1122",
                 password: "12341234",
                 name: "김준일",
                 email: "test@gmail.com",
-            } // 인텔리제이의 dto랑 맞춰야함. 이건 data임.
-        ).then((r) => {console.log(r); // r 은 매개변수(함수의 매개변수명은 마음대로 사용 가능)
-        });
+            } // 인텔리제이의 dto랑 맞춰야함. 이건 data임. // 요청
+        ).then((r) => {
+            console.log(r); // r 은 매개변수(함수의 매개변수명은 마음대로 사용 가능)
+        }); // 응답
     }
 
 
-    
 
 
-// posts ( 컨트롤러 dto 만들고 axios post 요청 하나더 만들)
+
+    // posts ( 컨트롤러 dto 만들고 axios post 요청 하나더 만들)
     const handleRegisterOnClick2 = () => {
         axios.post(
             "http://localhost:8080/api/posts",
@@ -34,7 +35,7 @@ function Pt04() {
     const handleSearchOnClick = async () => {
         const response = await axios.get(
             "http://localhost:8080/api/users",
-            { 
+            {
                 params: {
                     page: 1,
                     rowCount: 30,
@@ -42,7 +43,7 @@ function Pt04() {
             } // 이건 config임
         );
         console.log(response);
-        
+
     }
 
 
@@ -58,10 +59,9 @@ function Pt04() {
             }
         );
         console.log(response);
-        
-    } 
+    }
 
-    
+
     const handleSearchOnClick2 = async () => {
         const response = await axios.get(
             `http://localhost:8080/api/users?page=${2}&rowCount=${50}`
@@ -71,7 +71,7 @@ function Pt04() {
 
     const handleSearchOnClick3 = async () => {
         const userId = 10;
-        const response = await axios.get(`http://localhost:8080/api/users/${userId}` );
+        const response = await axios.get(`http://localhost:8080/api/users/${userId}`);
         console.log(response); // 단건 조회
     }
 
@@ -80,9 +80,9 @@ function Pt04() {
         const response = await axios.get(
             `http://localhost:8080/api/posts?page=${2}&rowCount=${50}`
         );
-        console.log(response); 
+        console.log(response);
     }
-    
+
 
 
 
